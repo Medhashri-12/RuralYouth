@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Jobs & Exams | RuralYouth</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin:0; color:#333; }
+    nav { background:#2a9d8f; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:100; }
+    nav .logo { font-size:1.5rem; font-weight:bold; }
+    nav ul { list-style:none; display:flex; gap:20px; }
+    nav ul li a { color:white; text-decoration:none; font-weight:500; }
+    nav ul li a:hover { text-decoration:underline; }
+
+    .container { width:90%; max-width:1000px; margin:40px auto; }
+
+    h1, h2 { text-align:center; color:#2a9d8f; margin-bottom:20px; }
+
+    .filters { display:flex; gap:20px; margin-bottom:30px; flex-wrap:wrap; justify-content:center; }
+    .filters select { padding:10px; border-radius:6px; border:1px solid #ccc; font-size:1rem; }
+
+    /* Categories list */
+    .categories-list { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+    .categories-list a { padding:8px 12px; background:#2a9d8f; color:white; text-decoration:none; border-radius:6px; transition:background 0.3s; }
+    .categories-list a:hover { background:#1f7f6b; }
+
+    .job-cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:25px; margin-bottom:40px; }
+
+    .card { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.3s; }
+    .card:hover { transform:translateY(-5px); }
+
+    .card h3 { margin-bottom:10px; color:#2a9d8f; }
+    .card p { margin-bottom:10px; color:#555; }
+
+    .link-btn { background:#e76f51; color:white; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:bold; transition:background 0.3s; text-align:center; text-decoration:none; display:inline-block; text-align:center; }
+    .link-btn:hover { background:#d45d3a; }
+
+    footer { text-align:center; padding:20px; background:#264653; color:white; margin-top:40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">RuralYouth</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="#">Courses</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>💼 Local Jobs</h1>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Pune">Pune</option>
+        <option value="Ahmedabad">Ahmedabad</option>
+        <option value="Jaipur">Jaipur</option>
+        <option value="Remote">Remote</option>
+      </select>
+    </div>
+
+    <!-- Categories List -->
+    <div id="categoriesList" class="categories-list"></div>
+
+    <!-- Job Cards by Category -->
+    <div id="jobsContainer"></div>
+
+    <h1>📌 Government Exam Instructions</h1>
+    <div id="examCards" class="job-cards"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 RuralYouth Platform | Empowering the Future
+  </footer>
+
+  <script>
+    const jobs = [
+      { title:"Web Developer", company:"Tech Solutions", category:"Tech", location:"Bengaluru", type:"Full-time", salary:"₹25,000/month", link:"https://www.example.com/job1" },
+      { title:"App Developer", company:"CodeCrafters", category:"Tech", location:"Mumbai", type:"Full-time", salary:"₹28,000/month", link:"https://www.example.com/job11" },
+      { title:"Math Teacher", company:"Town School", category:"Teaching", location:"Kolkata", type:"Full-time", salary:"₹20,000/month", link:"https://www.example.com/job3" },
+      { title:"Science Teacher", company:"Bright School", category:"Teaching", location:"Pune", type:"Full-time", salary:"₹22,000/month", link:"https://www.example.com/job13" },
+      { title:"Agriculture Assistant", company:"Farm Growers", category:"Agriculture", location:"Jaipur", type:"Part-time", salary:"₹15,000/month", link:"https://www.example.com/job2" },
+      { title:"Field Supervisor", company:"Green Farms", category:"Agriculture", location:"Delhi", type:"Full-time", salary:"₹18,000/month", link:"https://www.example.com/job12" },
+      { title:"Retail Manager", company:"Retail Mart", category:"Retail", location:"Mumbai", type:"Full-time", salary:"₹18,000/month", link:"https://www.example.com/job4" },
+      { title:"Nurse Assistant", company:"City Hospital", category:"Healthcare", location:"Delhi", type:"Full-time", salary:"₹22,000/month", link:"https://www.example.com/job5" },
+      { title:"Handicraft Artist", company:"Artisans Co-op", category:"Handicrafts", location:"Ahmedabad", type:"Freelance", salary:"₹12,000/month", link:"https://www.example.com/job6" },
+      { title:"Construction Helper", company:"BuildRight", category:"Construction", location:"Chennai", type:"Part-time", salary:"₹14,000/month", link:"https://www.example.com/job7" },
+      { title:"Hotel Staff", company:"Green Hotel", category:"Hospitality", location:"Mumbai", type:"Full-time", salary:"₹16,000/month", link:"https://www.example.com/job8" },
+      { title:"Startup Intern", company:"Startup Hub", category:"Entrepreneurship", location:"Bengaluru", type:"Internship", salary:"₹12,000/month", link:"https://www.example.com/job9" },
+      { title:"Freelance Designer", company:"Online", category:"Freelance", location:"Remote", type:"Freelance", salary:"₹15,000/month", link:"https://www.example.com/job10" },
+      { title:"SSC CGL Assistant", company:"Govt Jobs Portal", category:"Government", location:"Delhi", type:"Full-time", salary:"₹22,000/month", link:"https://ssc.nic.in" },
+      { title:"UPSC Civil Services", company:"Govt Jobs Portal", category:"Government", location:"All India", type:"Full-time", salary:"₹30,000/month", link:"https://www.upsc.gov.in" }
+    ];
+
+    const exams = [
+      { name:"SSC CGL", instructions:"Eligibility: 12th pass, Age: 18-32 years", link:"https://ssc.nic.in" },
+      { name:"UPSC Civil Services", instructions:"Eligibility: Graduation, Age: 21-32 years", link:"https://www.upsc.gov.in" },
+      { name:"State Teacher Exam", instructions:"Eligibility: B.Ed or equivalent", link:"https://www.example.com/teacher-exam" }
+    ];
+
+    const jobsContainer = document.getElementById('jobsContainer');
+    const examCardsContainer = document.getElementById('examCards');
+    const locationFilter = document.getElementById('locationFilter');
+    const categoriesList = document.getElementById('categoriesList');
+
+    // Display unique categories at top
+    function displayCategories() {
+      const categories = [...new Set(jobs.map(job => job.category))];
+      categoriesList.innerHTML = '';
+      categories.forEach(category=>{
+        const link = document.createElement('a');
+        link.href = `#category-${category}`;
+        link.textContent = category;
+        categoriesList.appendChild(link);
+      });
+    }
+
+    // Display jobs grouped by category
+    function displayJobsByCategory(selectedLocation = "") {
+      jobsContainer.innerHTML = '';
+      const categories = [...new Set(jobs.map(job => job.category))];
+      categories.forEach(category => {
+        const categoryJobs = jobs.filter(job => job.category === category &&
+          (selectedLocation === "" || job.location === selectedLocation)
+        );
+        if(categoryJobs.length > 0){
+          const catHeader = document.createElement('h2');
+          catHeader.textContent = category;
+          catHeader.id = `category-${category}`;
+          jobsContainer.appendChild(catHeader);
+
+          const jobCardsDiv = document.createElement('div');
+          jobCardsDiv.className = 'job-cards';
+
+          categoryJobs.forEach(job => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <h3>${job.title}</h3>
+              <p><strong>Company:</strong> ${job.company}</p>
+              <p><strong>Location:</strong> ${job.location}</p>
+              <p><strong>Type:</strong> ${job.type}</p>
+              <p><strong>Salary:</strong> ${job.salary}</p>
+              <a href="${job.link}" target="_blank" class="link-btn">Apply / Details</a>
+            `;
+            jobCardsDiv.appendChild(card);
+          });
+
+          jobsContainer.appendChild(jobCardsDiv);
+        }
+      });
+    }
+
+    // Display exam instructions
+    function displayExams(){
+      examCardsContainer.innerHTML='';
+      exams.forEach(exam=>{
+        const card = document.createElement('div');
+        card.className='card';
+        card.innerHTML=`
+          <h3>${exam.name}</h3>
+          <p>${exam.instructions}</p>
+          <a href="${exam.link}" target="_blank" class="link-btn">More Info</a>
+        `;
+        examCardsContainer.appendChild(card);
+      });
+    }
+
+    locationFilter.addEventListener('change', ()=>{
+      const selectedLocation = locationFilter.value;
+      displayJobsByCategory(selectedLocation);
+    });
+
+    displayCategories();
+    displayJobsByCategory();
+    displayExams();
+  </script>
+
+</body>
+</html>

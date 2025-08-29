@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessments | RuralYouth</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin:0; color:#333; }
+    nav { background:#2a9d8f; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:100; }
+    nav .logo { font-size:1.5rem; font-weight:bold; }
+    nav ul { list-style:none; display:flex; gap:20px; }
+    nav ul li a { color:white; text-decoration:none; font-weight:500; }
+    nav ul li a:hover { text-decoration:underline; }
+
+    .container { width:90%; max-width:1000px; margin:40px auto; }
+    h1, h2 { text-align:center; color:#2a9d8f; margin-bottom:20px; }
+
+    /* Category list filter */
+    .categories-list { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+    .categories-list button { padding:8px 12px; background:#2a9d8f; color:white; border:none; border-radius:6px; cursor:pointer; transition:background 0.3s; }
+    .categories-list button:hover { background:#1f7f6b; }
+
+    /* Assessment cards */
+    .assessment-cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:25px; margin-bottom:40px; }
+    .card { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.3s; }
+    .card:hover { transform:translateY(-5px); }
+
+    .card h3 { margin-bottom:10px; color:#2a9d8f; }
+    .card p { margin-bottom:8px; color:#555; }
+    .start-btn { background:#e76f51; color:white; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:bold; transition:background 0.3s; text-align:center; text-decoration:none; display:inline-block; }
+    .start-btn:hover { background:#d45d3a; }
+
+    footer { text-align:center; padding:20px; background:#264653; color:white; margin-top:40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">RuralYouth</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="assessments.html">Assessments</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>📝 Skill Assessments</h1>
+
+    <!-- Categories Filter -->
+    <div id="categoriesList" class="categories-list"></div>
+
+    <!-- Assessment Cards -->
+    <div id="assessmentsContainer" class="assessment-cards"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 RuralYouth Platform | Empowering the Future
+  </footer>
+
+  <script>
+    const assessments = [
+      { title:"Basic Web Development Quiz", category:"Technology", level:"Beginner", questions:10, certificate:true },
+      { title:"App Development Challenge", category:"Technology", level:"Intermediate", questions:15, certificate:true },
+      { title:"Data Science Basics Test", category:"Technology", level:"Beginner", questions:12, certificate:true },
+      { title:"Organic Farming Quiz", category:"Agriculture", level:"Beginner", questions:8, certificate:true },
+      { title:"Farming Techniques Test", category:"Agriculture", level:"Intermediate", questions:10, certificate:true },
+      { title:"Nursing Skills Assessment", category:"Healthcare", level:"Intermediate", questions:10, certificate:true },
+      { title:"First Aid Test", category:"Healthcare", level:"Beginner", questions:8, certificate:true },
+      { title:"Teaching Methodology Test", category:"Teaching", level:"Intermediate", questions:12, certificate:true },
+      { title:"Entrepreneurship Skills Quiz", category:"Entrepreneurship", level:"Beginner", questions:10, certificate:true },
+      { title:"Business Planning Test", category:"Entrepreneurship", level:"Intermediate", questions:12, certificate:true },
+      { title:"Handicraft Design Challenge", category:"Handicrafts", level:"Intermediate", questions:8, certificate:true }
+    ];
+
+    const categoriesList = document.getElementById('categoriesList');
+    const assessmentsContainer = document.getElementById('assessmentsContainer');
+
+    function displayCategories(){
+      const categories = ["All", ...new Set(assessments.map(a=>a.category))];
+      categoriesList.innerHTML = '';
+      categories.forEach(category=>{
+        const btn = document.createElement('button');
+        btn.textContent = category;
+        btn.addEventListener('click', ()=> filterAssessments(category));
+        categoriesList.appendChild(btn);
+      });
+    }
+
+    function filterAssessments(selectedCategory){
+      let filtered = selectedCategory==="All" ? assessments : assessments.filter(a=>a.category===selectedCategory);
+      displayAssessments(filtered);
+    }
+
+    function displayAssessments(list){
+      assessmentsContainer.innerHTML='';
+      const categories = [...new Set(list.map(a=>a.category))];
+      categories.forEach(category=>{
+        const catAssessments = list.filter(a=>a.category===category);
+        if(catAssessments.length>0){
+          const catHeader = document.createElement('h2');
+          catHeader.id = `category-${category}`;
+          catHeader.textContent = category;
+          assessmentsContainer.appendChild(catHeader);
+
+          const cardsDiv = document.createElement('div');
+          cardsDiv.className = 'assessment-cards';
+
+          catAssessments.forEach(a=>{
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <h3>${a.title}</h3>
+              <p><strong>Level:</strong> ${a.level}</p>
+              <p><strong>Questions:</strong> ${a.questions}</p>
+              <p><strong>Certificate:</strong> ${a.certificate ? "Yes" : "No"}</p>
+              <button class="start-btn" onclick="startAssessment('${a.title}')">Start Assessment</button>
+            `;
+            cardsDiv.appendChild(card);
+          });
+
+          assessmentsContainer.appendChild(cardsDiv);
+        }
+      });
+    }
+    function startAssessment(title){
+  if(title === "Basic Web Development Quiz"){
+    // Navigate to actual quiz page
+    window.location.href = "startquiz.html"; // <-- replace with your quiz page filename
+  } else {
+    alert(`🚀 Starting Assessment: ${title}\n(This is a placeholder for actual assessment functionality.)`);
+  }
+}
+
+
+    displayCategories();
+    filterAssessments("All");
+  </script>
+
+</body>
+</html>

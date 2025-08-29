@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Courses | RuralYouth</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin:0; color:#333; }
+    nav { background:#2a9d8f; color:white; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; position:sticky; top:0; z-index:100; }
+    nav .logo { font-size:1.5rem; font-weight:bold; }
+    nav ul { list-style:none; display:flex; gap:20px; }
+    nav ul li a { color:white; text-decoration:none; font-weight:500; }
+    nav ul li a:hover { text-decoration:underline; }
+
+    .container { width:90%; max-width:1000px; margin:40px auto; }
+
+    h1, h2 { text-align:center; color:#2a9d8f; margin-bottom:20px; }
+
+    .filters { display:flex; gap:20px; margin-bottom:30px; flex-wrap:wrap; justify-content:center; }
+    .filters select { padding:10px; border-radius:6px; border:1px solid #ccc; font-size:1rem; }
+
+    .categories-list { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+    .categories-list a { padding:8px 12px; background:#2a9d8f; color:white; text-decoration:none; border-radius:6px; transition:background 0.3s; }
+    .categories-list a:hover { background:#1f7f6b; }
+
+    .course-cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:25px; margin-bottom:40px; }
+
+    .card { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.3s; }
+    .card:hover { transform:translateY(-5px); }
+
+    .card h3 { margin-bottom:10px; color:#2a9d8f; }
+    .card p { margin-bottom:8px; color:#555; }
+    .link-btn { background:#e76f51; color:white; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:bold; transition:background 0.3s; text-align:center; text-decoration:none; display:inline-block; }
+    .link-btn:hover { background:#d45d3a; }
+
+    footer { text-align:center; padding:20px; background:#264653; color:white; margin-top:40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">RuralYouth</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>📚 Certificate Courses</h1>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="modeFilter">
+        <option value="">All Modes</option>
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+      </select>
+    </div>
+
+    <!-- Categories List -->
+    <div id="categoriesList" class="categories-list"></div>
+
+    <!-- Course Cards by Category -->
+    <div id="coursesContainer"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 RuralYouth Platform | Empowering the Future
+  </footer>
+
+  <script>
+    const courses = [
+      { title:"Web Development", provider:"Coursera", duration:"4 weeks", category:"Technology", certificate:true, mode:"Online", link:"https://www.coursera.org/courses?query=web%20development" },
+      { title:"App Development", provider:"Udemy", duration:"6 weeks", category:"Technology", certificate:true, mode:"Online", link:"https://www.udemy.com/courses/development/mobile-apps/" },
+      { title:"Data Science Basics", provider:"edX", duration:"5 weeks", category:"Technology", certificate:true, mode:"Online", link:"https://www.edx.org/learn/data-science" },
+      { title:"Organic Farming", provider:"Agri Institute", duration:"3 weeks", category:"Agriculture", certificate:true, mode:"Offline", link:"https://www.example.com/organic-farming" },
+      { title:"Nursing Assistant", provider:"Healthcare Academy", duration:"4 weeks", category:"Healthcare", certificate:true, mode:"Offline", link:"https://www.example.com/nursing-assistant" },
+      { title:"Handicraft Making", provider:"Artisans Co-op", duration:"2 weeks", category:"Handicrafts", certificate:true, mode:"Offline", link:"https://www.example.com/handicrafts" },
+      { title:"Entrepreneurship Basics", provider:"Startup Hub", duration:"3 weeks", category:"Entrepreneurship", certificate:true, mode:"Online", link:"https://www.example.com/entrepreneurship" },
+      { title:"Teaching Techniques", provider:"Edu Portal", duration:"3 weeks", category:"Teaching", certificate:true, mode:"Online", link:"https://www.example.com/teaching" }
+    ];
+
+    const categoriesList = document.getElementById('categoriesList');
+    const coursesContainer = document.getElementById('coursesContainer');
+    const modeFilter = document.getElementById('modeFilter');
+
+    function displayCategories(){
+      const categories = [...new Set(courses.map(course => course.category))];
+      categoriesList.innerHTML = '';
+      categories.forEach(category=>{
+        const link = document.createElement('a');
+        link.href = `#category-${category}`;
+        link.textContent = category;
+        categoriesList.appendChild(link);
+      });
+    }
+
+    function displayCourses(selectedMode=""){
+      coursesContainer.innerHTML='';
+      const categories = [...new Set(courses.map(course => course.category))];
+      categories.forEach(category=>{
+        const filteredCourses = courses.filter(course => course.category===category && (selectedMode==="" || course.mode===selectedMode));
+        if(filteredCourses.length>0){
+          const catHeader = document.createElement('h2');
+          catHeader.id = `category-${category}`;
+          catHeader.textContent = category;
+          coursesContainer.appendChild(catHeader);
+
+          const courseCardsDiv = document.createElement('div');
+          courseCardsDiv.className = 'course-cards';
+
+          filteredCourses.forEach(course=>{
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <h3>${course.title}</h3>
+              <p><strong>Provider:</strong> ${course.provider}</p>
+              <p><strong>Duration:</strong> ${course.duration}</p>
+              <p><strong>Mode:</strong> ${course.mode}</p>
+              <p><strong>Certificate:</strong> ${course.certificate ? "Yes" : "No"}</p>
+              <a href="${course.link}" target="_blank" class="link-btn">Enroll Now</a>
+            `;
+            courseCardsDiv.appendChild(card);
+          });
+
+          coursesContainer.appendChild(courseCardsDiv);
+        }
+      });
+    }
+
+    modeFilter.addEventListener('change', ()=>{
+      displayCourses(modeFilter.value);
+    });
+
+    displayCategories();
+    displayCourses();
+  </script>
+</body>
+</html>
